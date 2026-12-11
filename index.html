@@ -3,188 +3,621 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Settings</title>
-
+<title>MySettings — Liquid Glass</title>
 <style>
-* {
-    box-sizing: border-box;
+:root {
+  --accent: #9875ff;
+  --accent-rgb: 152,117,255;
+  --bg: #0c0b15;
+  --panel: rgba(255,255,255,.075);
+  --border: rgba(255,255,255,.13);
+  --text: #f5f2ff;
+  --muted: #aaa5bd;
+  --blur: 22px;
 }
-
+* { box-sizing: border-box; }
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    background: #171923;
-    color: white;
-    transition: background 0.3s, color 0.3s;
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(var(--accent-rgb),.24), transparent 45%),
+    radial-gradient(ellipse at 85% 85%, rgba(80,100,255,.15), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background .4s, color .4s;
 }
-
-.panel {
-    width: 90%;
-    max-width: 430px;
-    padding: 30px;
-    background: #252938;
-    border-radius: 20px;
-    box-shadow: 0 15px 50px #0005;
+body.light {
+  --bg: #e9e7f2;
+  --panel: rgba(255,255,255,.48);
+  --border: rgba(255,255,255,.75);
+  --text: #242033;
+  --muted: #716b80;
 }
-
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app {
+  display: flex;
+  min-height: 100vh;
+  padding: 22px;
+  gap: 20px;
+}
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: 0 12px 45px rgba(0,0,0,.12),
+              inset 0 1px 0 rgba(255,255,255,.12);
+}
+.sidebar {
+  width: 235px;
+  flex-shrink: 0;
+  border-radius: 25px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  height: calc(100vh - 44px);
+  position: sticky;
+  top: 22px;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  padding: 0 10px;
+  letter-spacing: -.8px;
+}
+.logo span { color: var(--accent); }
+.menu-title {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 0 12px;
+}
+nav { display: grid; gap: 8px; }
+.nav-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 13px;
+  transition: .25s;
+  font-size: 14px;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: rgba(var(--accent-rgb),.17);
+  color: var(--text);
+}
+.nav-btn.active { box-shadow: inset 3px 0 var(--accent); }
+.sidebar-bottom {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1100px;
+  margin: auto;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 27px;
+  gap: 12px;
+}
+.topbar small { color: var(--muted); }
+.status {
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  background: var(--panel);
+}
+.page { display: none; animation: appear .35s ease; }
+.page.active { display: block; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 h1 {
-    margin-top: 0;
-    text-align: center;
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 0 0 10px;
+  letter-spacing: -1.5px;
 }
-
-.setting {
-    margin-top: 30px;
+h2 { font-size: 19px; margin: 0 0 8px; }
+p { color: var(--muted); line-height: 1.6; }
+.hero {
+  border-radius: 26px;
+  padding: 32px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
 }
-
-label {
-    display: block;
-    margin-bottom: 12px;
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--accent);
+  filter: blur(100px);
+  opacity: .35;
+  right: -60px;
+  top: -90px;
+  pointer-events: none;
 }
-
+.hero p { max-width: 470px; }
+.tag {
+  display: inline-block;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb),.13);
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.card {
+  padding: 23px;
+  border-radius: 22px;
+  min-width: 0;
+}
+.card p { font-size: 13px; margin: 6px 0 18px; }
+.control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 10px;
+  font-size: 13px;
+}
+.value { color: var(--accent); }
 input[type="range"] {
-    width: 100%;
-    accent-color: var(--accent);
-    cursor: pointer;
+  width: 100%;accent-color: var(--accent);
+  cursor: pointer;
 }
-
 .colors {
-    display: flex;
-    gap: 12px;
-    margin-top: 15px;
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 16px;
 }
-
-.color {
-    width: 38px;
-    height: 38px;
-    border: 3px solid transparent;
-    border-radius: 50%;
-    cursor: pointer;
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.35);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: .2s;
 }
-
-.color.active {
-    border-color: white;
-    outline: 2px solid var(--accent);
+.swatch:hover { transform: scale(1.13); }
+.swatch.selected { outline-color: var(--text); }
+.custom-color {
+  width: 35px;
+  height: 35px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
-
-button {
-    width: 100%;
-    margin-top: 30px;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: var(--accent);
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
+select {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
 }
-
-button:hover {
-    filter: brightness(1.15);
+select option { color: #222; }
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  font-size: 14px;
 }
-
+.toggle {
+  appearance: none;
+  width: 43px;
+  height: 24px;
+  border-radius: 20px;
+  background: #777;
+  position: relative;
+  cursor: pointer;
+  transition: .25s;
+  flex-shrink: 0;
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: .25s;
+}
+.toggle:checked { background: var(--accent); }
+.toggle:checked::after { left: 22px; }
 .preview {
-    margin-top: 25px;
-    padding: 20px;
-    border-radius: 12px;
-    background: var(--accent);
-    text-align: center;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 16px;
+  background: rgba(var(--accent-rgb),.10);
+  border: 1px solid rgba(var(--accent-rgb),.35);
+}
+.preview-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-right: 7px;
+}
+.btn {
+  border: 0;
+  color: white;
+  background: var(--accent);
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-weight: 600;
+  transition: .2s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.btn.secondary {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%,20px);
+  background: var(--accent);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 20;
+  font-size: 13px;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+.no-motion *, .no-motion *::before, .no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media(max-width:750px) {
+  .app { padding: 12px; display: block; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 16px;
+    margin-bottom: 15px;
+  }
+  .sidebar-bottom, .menu-title { display: none; }
+  nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+  }
+  .nav-btn { white-space: nowrap; padding: 11px 12px; }
+  .nav-btn.active {
+    box-shadow: inset 0 -3px var(--accent);
+  }
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 24px; }
+  .topbar { margin-bottom: 20px; }
 }
 </style>
 </head>
 
 <body>
+<div class="app">
+<aside class="sidebar glass">
+  <div class="logo">My<span>Settings</span></div>
+  <div class="menu-title">Рабочее пространство</div>
+  <nav>
+    <button class="nav-btn active" data-page="home">Главная</button>
+    <button class="nav-btn" data-page="appearance">Оформление</button>
+    <button class="nav-btn" data-page="settings">Настройки</button>
+    <button class="nav-btn" data-page="about">О проекте</button>
+  </nav>
+  <div class="sidebar-bottom">
+    Liquid Glass Edition<br>Version 2.0
+  </div>
+</aside>
 
-<div class="panel">
-    <h1>My Settings</h1>
-    <p style="text-align:center; color:#aaa">
-        Панель управления сайтом
-    </p>
+<main>
+  <div class="topbar">
+    <small>ТВОЁ ПРОСТРАНСТВО</small>
+    <div class="status">● Система активна</div>
+  </div>
 
-    <div class="setting">
-        <label>
-            Яркость: <span id="brightnessValue">100</span>%
-        </label>
-        <input id="brightness" type="range"
-               min="20" max="100" value="100">
-    </div>
-
-    <div class="setting">
-        <label>Цветовая тема</label>
-
-        <div class="colors">
-            <div class="color active" data-color="#8065ff"
-                 style="background:#8065ff"></div>
-            <div class="color" data-color="#3188ff"
-                 style="background:#3188ff"></div>
-            <div class="color" data-color="#25ad78"
-                 style="background:#25ad78"></div>
-            <div class="color" data-color="#e34f65"
-                 style="background:#e34f65"></div>
-            <div class="color" data-color="#e58b32"
-                 style="background:#e58b32"></div>
+  <section class="page active" id="home">
+    <div class="hero glass">
+      <span class="tag">LIQUID GLASS EXPERIENCE</span>
+      <h1>Привет!</h1>
+      <p>Добро пожаловать в MySettings. Создай интерфейс, который будет выглядеть именно так, как тебе нравится.</p>
+      <button class="btn" onclick="showPage('appearance')">Настроить внешний вид</button>
+    </div><div class="grid">
+      <div class="card glass">
+        <h2>Твоя тема</h2>
+        <p>Выбери оформление интерфейса.</p>
+        <div class="control">
+          <span>Режим</span>
+          <strong class="value" id="themeLabel">Тёмный</strong>
         </div>
+        <button class="btn secondary" onclick="toggleTheme()">Сменить тему</button>
+      </div>
+      <div class="card glass">
+        <h2>Цвет интерфейса</h2>
+        <p>Настрой основной акцентный цвет.</p>
+        <div class="control">
+          <span>Текущий цвет</span>
+          <strong class="value" id="colorLabel">Фиолетовый</strong>
+        </div>
+        <button class="btn secondary" onclick="showPage('appearance')">Изменить цвет</button>
+      </div>
     </div>
+  </section>
 
-    <div class="preview">
-        <h2>Привет!</h2>
-        <p>Это мой первый сайт.</p>
+  <section class="page" id="appearance">
+    <div class="hero glass">
+      <span class="tag">PERSONALIZATION</span>
+      <h1>Оформление</h1>
+      <p>Меняй внешний вид MySettings и подбирай сочетания под себя.</p>
     </div>
+    <div class="grid">
+      <div class="card glass">
+        <h2>Акцентный цвет</h2>
+        <p>Выбери готовый цвет или создай свой.</p>
+        <div class="colors">
+          <button class="swatch selected" style="background:#9875ff" data-color="#9875ff" aria-label="Фиолетовый"></button>
+          <button class="swatch" style="background:#3996ff" data-color="#3996ff" aria-label="Синий"></button>
+          <button class="swatch" style="background:#31c48d" data-color="#31c48d" aria-label="Зелёный"></button>
+          <button class="swatch" style="background:#ff6685" data-color="#ff6685" aria-label="Розовый"></button>
+          <button class="swatch" style="background:#ffad55" data-color="#ffad55" aria-label="Оранжевый"></button>
+          <input class="custom-color" type="color" id="customColor" value="#9875ff" title="Свой цвет">
+        </div>
+        <div class="preview">
+          <span class="preview-dot"></span>
+          Предпросмотр твоего цвета
+          <p>Так будут выглядеть акцентные элементы.</p>
+          <button class="btn">Кнопка</button>
+        </div>
+      </div>
+      <div class="card glass">
+        <h2>Яркость и стекло</h2>
+        <p>Настрой отображение интерфейса.</p>
+        <div class="control">
+          <span>Яркость</span>
+          <strong class="value" id="brightnessValue">100%</strong>
+        </div>
+        <input type="range" id="brightness" min="60" max="120" value="100">
+        <div class="control">
+          <span>Размытие стекла</span>
+          <strong class="value" id="blurValue">22px</strong>
+        </div>
+        <input type="range" id="blur" min="0" max="35" value="22">
+      </div>
+    </div>
+  </section>
 
-    <button id="reset">Сбросить настройки</button>
+  <section class="page" id="settings">
+    <div class="hero glass">
+      <span class="tag">PREFERENCES</span>
+      <h1>Настройки</h1>
+      <p>Управляй поведением своего интерфейса.</p>
+    </div>
+    <div class="card glass">
+      <h2>Основные параметры</h2>
+      <div class="toggle-row">
+        <span>Тёмная тема</span>
+        <input class="toggle" type="checkbox" id="darkMode" checked>
+      </div>
+      <div class="toggle-row">
+        <span>Анимации интерфейса</span>
+        <input class="toggle" type="checkbox" id="animations" checked>
+      </div>
+      <div class="toggle-row">
+        <span>Стеклянный эффект</span>
+        <input class="toggle" type="checkbox" id="glassEffect" checked>
+      </div>
+      <div class="toggle-row">
+        <span>Автосохранение настроек</span>
+        <input class="toggle" type="checkbox" id="autosave" checked>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn secondary" onclick="resetSettings()">Сбросить настройки</button>
+        <button class="btn" onclick="saveSettings()">Сохранить</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="about">
+    <div class="hero glass">
+      <span class="tag">ABOUT PROJECT</span>
+      <h1>MySettings</h1><p>Небольшой проект для персонализации интерфейса.</p>
+    </div>
+    <div class="card glass">
+      <h2>Информация</h2>
+      <p>Версия: 2.0 Liquid Glass</p>
+      <p>Технологии: HTML, CSS, JavaScript</p>
+      <p>Хранение настроек: локально в браузере.</p>
+      <p>Проект создан для экспериментов с дизайном и веб-разработкой.</p>
+    </div>
+  </section>
+</main>
 </div>
 
+<div class="toast" id="toast">Настройки сохранены</div>
+
 <script>
-const brightness = document.getElementById("brightness");
-const brightnessValue = document.getElementById("brightnessValue");
-const colors = document.querySelectorAll(".color");
+const defaults = {
+  color: "#9875ff",
+  brightness: 100,
+  blur: 22,
+  dark: true,
+  animations: true,
+  glass: true,
+  autosave: true
+};
 
-let currentColor = "#8065ff";
+let settings = {...defaults};
 
-function updateBrightness() {
-    const value = brightness.value;
-
-    brightnessValue.textContent = value;
-
-    document.body.style.filter =
-        `brightness(${value}%)`;
+function rgb(hex) {
+  const value = hex.replace("#", "");
+  const number = parseInt(value, 16);
+  return `${number >> 16},${(number >> 8) & 255},${number & 255}`;
 }
 
-function setColor(color) {
-    currentColor = color;
+function applySettings() {
+  const root = document.documentElement;
+  root.style.setProperty("--accent", settings.color);
+  root.style.setProperty("--accent-rgb", rgb(settings.color));
+  root.style.setProperty("--blur", settings.glass ? settings.blur + "px" : "0px");
 
-    document.documentElement.style.setProperty(
-        "--accent", color
-    );
+  document.body.style.filter = `brightness(${settings.brightness}%)`;
+  document.body.classList.toggle("light", !settings.dark);
+  document.body.classList.toggle("no-motion", !settings.animations);
 
-    colors.forEach(item => {
-        item.classList.toggle(
-            "active",
-            item.dataset.color === color
-        );
-    });
+  document.querySelectorAll(".glass").forEach(element => {
+    element.style.backdropFilter = settings.glass ? "" : "none";
+    element.style.webkitBackdropFilter = settings.glass ? "" : "none";
+  });
+
+  document.getElementById("brightness").value = settings.brightness;
+  document.getElementById("brightnessValue").textContent = settings.brightness + "%";
+  document.getElementById("blur").value = settings.blur;
+  document.getElementById("blurValue").textContent = settings.blur + "px";
+
+  document.getElementById("darkMode").checked = settings.dark;
+  document.getElementById("animations").checked = settings.animations;
+  document.getElementById("glassEffect").checked = settings.glass;
+  document.getElementById("autosave").checked = settings.autosave;
+
+  document.getElementById("themeLabel").textContent = settings.dark ? "Тёмный" : "Светлый";
+  document.getElementById("colorLabel").textContent = settings.color.toUpperCase();
+  document.getElementById("customColor").value = settings.color;
+
+  document.querySelectorAll(".swatch").forEach(button => {
+    button.classList.toggle("selected", button.dataset.color === settings.color);
+  });
 }
 
-brightness.addEventListener("input", updateBrightness);
+function saveSettings() {
+  localStorage.setItem("mySettingsV2", JSON.stringify(settings));
+  showToast("Настройки сохранены");
+}
 
-colors.forEach(item => {
-    item.addEventListener("click", () => {
-        setColor(item.dataset.color);
-    });
+function update() {
+  applySettings();
+  if (settings.autosave) {
+    localStorage.setItem("mySettingsV2", JSON.stringify(settings));
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle("active", section.id === page);
+  });
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
-document.getElementById("reset").addEventListener("click", () => {
-    brightness.value = 100;
-    updateBrightness();
-    setColor("#8065ff");
+document.querySelectorAll(".swatch").forEach(button => {
+  button.addEventListener("click", () => {
+    settings.color = button.dataset.color;
+    update();
+  });
 });
 
-updateBrightness();
-setColor(currentColor);
+document.getElementById("customColor").addEventListener("input", event => {
+  settings.color = event.target.value;
+  update();
+});
+
+document.getElementById("brightness").addEventListener("input", event => {
+  settings.brightness = Number(event.target.value);
+  update();
+});
+
+document.getElementById("blur").addEventListener("input", event => {
+  settings.blur = Number(event.target.value);
+  update();
+});
+
+function toggleTheme() {
+  settings.dark = !settings.dark;
+  update();
+}document.getElementById("darkMode").addEventListener("change", event => {
+  settings.dark = event.target.checked;
+  update();
+});
+
+document.getElementById("animations").addEventListener("change", event => {
+  settings.animations = event.target.checked;
+  update();
+});
+
+document.getElementById("glassEffect").addEventListener("change", event => {
+  settings.glass = event.target.checked;
+  update();
+});
+
+document.getElementById("autosave").addEventListener("change", event => {
+  settings.autosave = event.target.checked;
+  update();
+});
+
+function resetSettings() {
+  settings = {...defaults};
+  update();
+  saveSettings();
+  showToast("Настройки сброшены");
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem("mySettingsV2"));
+  if (saved && typeof saved === "object") {
+    settings = {...defaults, ...saved};
+  }
+} catch (error) {
+  settings = {...defaults};
+}
+
+applySettings();
 </script>
-
 </body>
 </html>
